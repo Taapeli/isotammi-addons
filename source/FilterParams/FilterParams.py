@@ -1003,7 +1003,6 @@ class Tool(tool.Tool, ManagedWindow):
         hbox.pack_start(invert_checkbox, False, False, 0)
         if len(filter.get_rules()) > 1:
             hbox.pack_start(combo.widget, False, False, 20)
-#            hbox.add(combo.widget)
         grid.add(hbox)
 
         self.filterparams.append((filter, invert_checkbox, combo))
