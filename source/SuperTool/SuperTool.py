@@ -1515,7 +1515,7 @@ class SuperTool(ManagedWindow):
         finally:
             if query.dirname:
                 del sys.path[0]
-            self.output_window.set_size_request(600, 400)
+            self.output_window.set_size_request(600, 350)
             if self.capture_checkbox.get_active():
                 size = 0
                 if self.output.overflow:
