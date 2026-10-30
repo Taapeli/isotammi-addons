@@ -1237,9 +1237,9 @@ class SuperTool(ManagedWindow):
         ]
         
         items = []
-        class Item: pass
-        i = 0
-        for label in labels:
+        class Item: 
+            pass
+        for i, label in enumerate(labels):
             label = Gtk.Label(label, halign=Gtk.Align.START)
             box = Gtk.VBox()
             # textview = Gtk.TextView()
@@ -1268,8 +1268,7 @@ class SuperTool(ManagedWindow):
             item.label = label
             item.icon = icon
             items.append(item)
-            i += 1
-
+        self.input_items = items
 
         self.box_statements =  items[1].box
         self.box_filter =  items[2].box
@@ -1307,21 +1306,15 @@ class SuperTool(ManagedWindow):
             return
 
         self._hidden_widgets = []
-            
-        def hide_children(widget, exception):
-            for child in widget.get_children():
-                if child is not exception and child.get_visible():
-                    self._hidden_widgets.append(child)
-                    child.hide()
-            
-        toplevel = self.window
                     
-        hide_children(self.toplevel_box, self.input_fields)
-        hide_children(self.input_fields, item.box)
-        
-        self._saved_size =  toplevel.get_size()
-
-        w, h = toplevel.get_size()
+        # hide other input fields
+        for item1 in self.input_items:
+            if item1 != item: 
+                item1.box.hide()
+                self._hidden_widgets.append(item1.box)
+            
+        w = self.input_fields.get_allocated_width()
+        h = self.input_fields.get_allocated_height()
         item.box.set_size_request(w, h)
 
         item.icon.set_from_icon_name("view-restore-symbolic", Gtk.IconSize.BUTTON)
@@ -1337,8 +1330,6 @@ class SuperTool(ManagedWindow):
         for widget in self._hidden_widgets:
             widget.show()
         self._hidden_widgets = []
-
-        toplevel = self.window
 
         self.maximized_item.box.set_size_request(-1, -1)
         self.maximized_item.resize_button.set_tooltip_text("Maximize editor")
