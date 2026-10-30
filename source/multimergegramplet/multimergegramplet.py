@@ -563,6 +563,10 @@ class MultiMergeEngine:
                     self.dbstate.db.commit_place(p2, trans)
             check(titanic, phoenix)
             check(phoenix, titanic)
+            
+            # try to set a non-UNKNOWN type for the remaining place
+            if phoenix.get_type() == PlaceType.UNKNOWN and titanic.get_type() != PlaceType.UNKNOWN:
+                phoenix.set_type(titanic.get_type())
         query = context.mergeclass(context.dbstate, phoenix, titanic)
         if self.category == "Notes":
             if self.options.note_option == 2:
