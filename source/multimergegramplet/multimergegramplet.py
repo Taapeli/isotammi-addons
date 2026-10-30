@@ -549,6 +549,8 @@ class MultiMergeEngine:
         return placereflist
     
     
+    
+    
     def domerge(self, context, phoenix, titanic, trans):
         if self.category == "Places":
             # Check if a merge is attempted between a place and an enclosing place.
@@ -567,6 +569,7 @@ class MultiMergeEngine:
             # try to set a non-UNKNOWN type for the remaining place
             if phoenix.get_type() == PlaceType.UNKNOWN and titanic.get_type() != PlaceType.UNKNOWN:
                 phoenix.set_type(titanic.get_type())
+            self.select_coordinates(phoenix, titanic)
         query = context.mergeclass(context.dbstate, phoenix, titanic)
         if self.category == "Notes":
             if self.options.note_option == 2:
@@ -574,6 +577,11 @@ class MultiMergeEngine:
                 phoenix.append(titanic.get_styledtext())
         query.execute()
 
+    def select_coordinates(self, phoenix, titanic):
+        if phoenix.get_latitude() == "" and phoenix.get_longitude() == "":
+            phoenix.set_latitude(titanic.get_latitude()) 
+            phoenix.set_longitude(titanic.get_longitude())
+    
     def get_objkey(self, context, obj):
         if self.category == "Places":
             if self.options.same_names:
